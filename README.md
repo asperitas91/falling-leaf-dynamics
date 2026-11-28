@@ -1,7 +1,8 @@
 # Falling Leaf Dynamics
 
 
-<img width="186" height="104" alt="leaf_attractor (1)" src="https://github.com/user-attachments/assets/03740196-0f1e-4b92-980d-2a585555a057" />
+<img width="1920" height="1080" alt="leaf_attractor (2)" src="https://github.com/user-attachments/assets/22f7580c-bee0-477f-88f6-a57df0a78627" />
+
 
 
 
