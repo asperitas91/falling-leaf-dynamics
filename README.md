@@ -23,11 +23,11 @@ falling-leaf-dynamics/
 | --- | --- |
 | [Project report](reports/report.pdf) | Pesavento–Wang model, experimental setup, image analysis, and comparison of observed and simulated motion. |
 | [Work breakdown](reports/work_breakdown.pdf) | Project hours and team member contributions. |
-| [Leaf tracking notebook](code/leaf_tracker_final.ipynb) | Tracks the leaf in slow-motion footage, estimates its projected centre and tilt, and plots trajectories and body-frame velocities. |
-| [Simulation notebook](code/leafsys.ipynb) | Runs falling-leaf simulations and visualizes the model dynamics. |
-| [Python model code](code/leafsys.py) | Python implementation of the falling-leaf model. |
-| [Presentation PDF](presentation/AMATH%20732%20Group%20Project%20%E2%80%93%20Falling%20Leaf%20Dynamics.pdf) | PDF export of the presentation. |
-| [Phase portrait animation](presentation/slides/leaf_pspace_anim_1.html) | HTML animation of falling-leaf trajectories in velocity phase space. Download and open it in a browser to play. |
+| [Leaf tracking notebook](Code/leaf_tracker_final.ipynb) | Tracks the leaf in slow-motion footage, estimates its projected centre and tilt, and plots trajectories and body-frame velocities. |
+| [Simulation notebook](Code/leafsys.ipynb) | Runs falling-leaf simulations and visualizes the model dynamics. |
+| [Python model code](Code/leafsys.py) | Python implementation of the falling-leaf model. |
+| [Presentation PDF](Presentation/AMATH%20732%20Group%20Project%20%E2%80%93%20Falling%20Leaf%20Dynamics.pdf) | PDF export of the presentation. |
+| [Phase portrait animation](Presentation/leaf_pspace_anim_1.html) | HTML animation of falling-leaf trajectories in velocity phase space. Download and open it in a browser to play. |
 
 ## Running the notebooks
 
