@@ -10,7 +10,7 @@ falling-leaf-dynamics/
 ├── reports/
 │   ├── report.pdf
 │   └── work_breakdown.pdf
-├── code/
+├── Code/
 │   ├── leaf_tracker_final.ipynb
 │   ├── leafsys.ipynb
     └── leafsys.py
