@@ -24,11 +24,15 @@ falling-leaf-dynamics/
 
 | File | Contents |
 | --- | --- |
-| [Project report](report/falling_leaf_report.pdf) | Model, experimental setup, image analysis, and comparison of observed and simulated motion. |
-| [Hours and contributions](project-log/hours_and_contributions.pdf) | Project hours and division of work. |
-| [Leaf tracking notebook](notebooks/leaf_tracker.ipynb) | Detects and tracks the leaf in recorded footage, estimates its projected centre and tilt, and plots trajectories and body-frame velocities. |
-| [Falling leaf attractor notebook](notebooks/falling_leaf_attractor.ipynb) | Simulates three nearby initial conditions and animates their body-frame velocity trajectories. |
-| [Presentation](presentation/falling_leaf_presentation.pdf) | Summary of the model, drop experiments, and image-analysis results. |
+| [Project report](reports/report.pdf) | Pesavento–Wang model, experimental setup, image analysis, and comparison of observed and simulated motion. |
+| [Work breakdown](reports/work_breakdown.pdf) | Project hours and team member contributions. |
+| [Leaf tracking notebook](code/leaf_tracker_final.ipynb) | Tracks the leaf in slow-motion footage, estimates its projected centre and tilt, and plots trajectories and body-frame velocities. |
+| [Simulation notebook](code/leafsys.ipynb) | Runs falling-leaf simulations and visualizes the model dynamics. |
+| [Python model code](code/leafsys.py) | Python implementation of the falling-leaf model. |
+| [Keynote presentation](presentation/AMATH%20732%20Group%20Project%20%E2%80%93%20Falling%20Leaf%20Dynamics.key) | Editable presentation deck. |
+| [Presentation PDF](presentation/AMATH%20732%20Group%20Project%20%E2%80%93%20Falling%20Leaf%20Dynamics.pdf) | PDF export of the presentation. |
+| [Phase portrait animation](presentation/slides/leaf_pspace_anim_1.html) | HTML animation of falling-leaf trajectories in velocity phase space. Download and open it in a browser to play. |
+| [Slide images](presentation/slides/) | Individual presentation slides exported as JPEGs. |
 
 ## Running the notebooks
 
