@@ -14,12 +14,9 @@ falling-leaf-dynamics/
 │   ├── leaf_tracker_final.ipynb
 │   ├── leafsys.ipynb
     └── leafsys.py
-└── presentation/
-│   ├── AMATH 732 Group Project - Falling Leaf Dynamics.key
+└── Presentation/
 │   ├── AMATH 732 Group Project - Falling Leaf Dynamics.pdf
-|   └── slides/
-│       ├── leaf_pspace_anim_1.html
-│       └── slide-##.jpg
+│   └── leaf_pspace_anim_1.html
 ```
 
 | File | Contents |
@@ -29,10 +26,8 @@ falling-leaf-dynamics/
 | [Leaf tracking notebook](code/leaf_tracker_final.ipynb) | Tracks the leaf in slow-motion footage, estimates its projected centre and tilt, and plots trajectories and body-frame velocities. |
 | [Simulation notebook](code/leafsys.ipynb) | Runs falling-leaf simulations and visualizes the model dynamics. |
 | [Python model code](code/leafsys.py) | Python implementation of the falling-leaf model. |
-| [Keynote presentation](presentation/AMATH%20732%20Group%20Project%20%E2%80%93%20Falling%20Leaf%20Dynamics.key) | Editable presentation deck. |
 | [Presentation PDF](presentation/AMATH%20732%20Group%20Project%20%E2%80%93%20Falling%20Leaf%20Dynamics.pdf) | PDF export of the presentation. |
 | [Phase portrait animation](presentation/slides/leaf_pspace_anim_1.html) | HTML animation of falling-leaf trajectories in velocity phase space. Download and open it in a browser to play. |
-| [Slide images](presentation/slides/) | Individual presentation slides exported as JPEGs. |
 
 ## Running the notebooks
 
