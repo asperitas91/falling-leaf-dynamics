@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falling leaf attractor</title>
+<style>
+  html, body { margin: 0; background: white; }
+  body { min-height: 100vh; display: grid; place-items: center; }
+  /* Fit the 16:9 composition inside the viewport. */
+  canvas { display: block; width: min(100vw, 177.7778vh); aspect-ratio: 16 / 9; }
+</style>
+</head>
+<body>
+<canvas id="phase" role="img"></canvas>
+<script>
+  "use strict";
+
+  // All three releases use the same model parameters. Only the initial vx varies.
+  const initialGap = 1e-5;
+  const inertia = 1.38, dragA = 1.45, dragB = 1.04;
+
+  // Playback begins at simulation time 16, with a trail already visible.
+  // At 1.5× speed, 4.5 simulation time units pass per second on screen.
+  const playbackSpeed = 1.5;
+  const clipSeconds = 60;
+  const startTime = 16;
+  const transientTime = 10.0;
+  const simulationUnitsPerSecond = 3 * playbackSpeed;
+  const totalTime = startTime + clipSeconds * simulationUnitsPerSecond;
+
+  // Increase trailLength to keep more history visible. At the current speed,
+  // 12 simulation time units correspond to about 2.7 seconds on screen.
+  const trailLength = 36;
+  const fadeBands = 36; // Each band is drawn at a different opacity.
+  const palette = ["#007b95", "#bc503f", "#4d783c"];
+  const dotColor = "#365b2b";
+
+  // Advancing the solver every 0.001 time units and saving every twentieth step.
+  const step = 0.001;
+  const sampleStride = 20;
+  const sampleStep = step * sampleStride;
+  const sampleCount = Math.round(totalTime / sampleStep) + 1;
+
+  const canvas = document.getElementById("phase");
+  const ctx = canvas.getContext("2d");
+
+  // Evaluating the equations for [vx, vy, theta, omega].
+  // The velocities are in the leaf's rotating frame, theta is its angle, and omega is angular velocity.
+  function rates(state, out, inertia, dragA, dragB) {
+    const [vx, vy, theta, omega] = state;
+    const speedSq = vx * vx + vy * vy;
+    const speed = Math.sqrt(speedSq);
+    // Circulation combines rotation and translation. At zero speed, the translation and drag terms tend to zero, so skip division by speed.
+    const rotation = Math.PI * omega;
+    const translation = speed ? 1.2 * vx * vy / speed : 0;
+    const circulation = (2 / Math.PI) * (rotation - translation);
+    const drag = speed ? (dragA - dragB * (vx * vx - vy * vy) / speedSq) * speed / Math.PI : 0;
+    const torque = (0.2 + 0.2 * Math.abs(omega)) * omega;
+
+    // Store [dvx/dt, dvy/dt, dtheta/dt, domega/dt] in the supplied array.
+    out[0] = ((inertia + 1) * omega * vy - circulation * vy - Math.sin(theta) - drag * vx) / inertia;
+    out[1] = (1 / inertia + 1) * (-inertia * omega * vx + circulation * vx - Math.cos(theta) - drag * vy);
+    out[2] = omega;
+    out[3] = -4 * (vx * vy + torque) / (inertia + 0.5);
+  }
+
+  // Precompute one trajectory with the classical fourth-order Runge–Kutta method.
+  function integrate(initialVx, inertia, dragA, dragB) {
+    // Flat release with a small initial angular velocity.
+    const state = [initialVx, -0.1, Math.PI / 2, 0.0001];
+    const scratch = new Float64Array(4);
+    const stages = Array.from({length: 4}, () => new Float64Array(4));
+    const result = new Float64Array(3 * sampleCount);
+    const [a, b, c, d] = stages;
+    for (let sample = 0; sample < sampleCount; sample++) {
+      // Pack each saved sample as [vx, vy, omega]. The canvas uses vx and vy.
+      result.set([state[0], state[1], state[3]], sample * 3);
+      if (sample === sampleCount - 1) break;
+      // RK4 samples the derivative at the start, twice at the midpoint, and at the end of each step.
+      for (let j = 0; j < sampleStride; j++) {
+        rates(state, a, inertia, dragA, dragB);
+        for (let k = 0; k < 4; k++) scratch[k] = state[k] + step * a[k] / 2;
+        rates(scratch, b, inertia, dragA, dragB);
+        for (let k = 0; k < 4; k++) scratch[k] = state[k] + step * b[k] / 2;
+        rates(scratch, c, inertia, dragA, dragB);
+        for (let k = 0; k < 4; k++) scratch[k] = state[k] + step * c[k];
+        rates(scratch, d, inertia, dragA, dragB);
+        for (let k = 0; k < 4; k++) state[k] += step * (a[k] + 2 * b[k] + 2 * c[k] + d[k]) / 6;
+      }
+    }
+    return result;
+  }
+
+  // Linearly interpolate between adjacent saved samples so the marker and trail endpoints can move smoothly at times between those samples.
+  function pointAt(track, t, component) {
+    const index = Math.min(sampleCount - 2, Math.floor(t / sampleStep));
+    const fraction = t / sampleStep - index;
+    const a = track[3 * index + component];
+    const b = track[3 * (index + 1) + component];
+    return a + (b - a) * fraction;
+  }
+
+  // Solve the baseline release and two releases perturbed in vx.
+  const tracks = [0, initialGap, 2 * initialGap].map(
+    vx => integrate(vx, inertia, dragA, dragB)
+  );
+
+  // Expanding the padded bounds using the first 100 simulation time units, then keep the framing fixed throughout playback to match the video.
+  const bounds = {minX: -2.58, maxX: 1.52, minY: -0.32, maxY: 0.35};
+  const framingSamples = Math.round(100 / sampleStep) + 1;
+  for (const track of tracks) {
+    for (let i = 0; i < 3 * framingSamples; i += 3) {
+      bounds.minX = Math.min(bounds.minX, track[i] - 0.10);
+      bounds.maxX = Math.max(bounds.maxX, track[i] + 0.10);
+      bounds.minY = Math.min(bounds.minY, track[i + 1] - 0.02);
+      bounds.maxY = Math.max(bounds.maxY, track[i + 1] + 0.02);
+    }
+  }
+  // Mapping velocities to plot coordinates
+  const x = vx => 57 + (vx - bounds.minX) / (bounds.maxX - bounds.minX) * 691;
+  const y = vy => 493 - (vy - bounds.minY) / (bounds.maxY - bounds.minY) * 477;
+
+  function draw(time) {
+    // Clear the previous frame in pixel coordinates, then scale the original 1920 × 1080 composition to the current canvas size.
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(canvas.width / 1920, canvas.height / 1080);
+    ctx.translate(165, 30);
+    ctx.scale(2, 2);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    // Drawing the recent history from oldest to newest.
+    const tailStart = Math.max(transientTime, time - trailLength);
+    for (let band = 0; band < fadeBands; band++) {
+      const from = tailStart + (time - tailStart) * band / fadeBands;
+      const to = tailStart + (time - tailStart) * (band + 1) / fadeBands;
+      // Use the band's midpoint to set opacity. The exponent controls how quickly older sections become faint.
+      const freshness = (band + 0.5) / fadeBands;
+      ctx.globalAlpha = 0.92 * freshness ** 1.15;
+      tracks.forEach((track, index) => {
+        ctx.strokeStyle = palette[index];
+        ctx.lineWidth = (index === 0 ? 2.2 : 1.45) * 1.25;
+        ctx.beginPath();
+        // Interpolate both band endpoints and join the stored samples between them.
+        ctx.moveTo(x(pointAt(track, from, 0)), y(pointAt(track, from, 1)));
+        for (let j = Math.floor(from / sampleStep) + 1; j * sampleStep < to; j++) {
+          ctx.lineTo(x(track[3 * j]), y(track[3 * j + 1]));
+        }
+        ctx.lineTo(x(pointAt(track, to, 0)), y(pointAt(track, to, 1)));
+        ctx.stroke();
+      });
+    }
+
+    // Drawing the markers at full opacity and put the baseline marker on top.
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = dotColor;
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 1;
+    for (const index of [2, 1, 0]) {
+      const track = tracks[index];
+      const radius = (index === 0 ? 3.7 : 3.0) * 1.25;
+      ctx.beginPath();
+      ctx.arc(x(pointAt(track, time, 0)), y(pointAt(track, time, 1)), radius, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  // Showing a still frame when the browser requests reduced motion.
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let time = startTime;
+  let firstFrame;
+
+  function resize() {
+    // Matching the canvas pixel buffer to its displayed size for sharp lines.
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.max(1, Math.round(canvas.clientWidth * pixelRatio));
+    canvas.height = Math.max(1, Math.round(canvas.clientHeight * pixelRatio));
+    draw(time);
+  }
+
+  function animate(timestamp) {
+    // Using the elapsed real time for consistent speed across refresh rates.
+    // The remainder restarts the clip after 60 seconds.
+    firstFrame ??= timestamp;
+    const elapsed = (timestamp - firstFrame) / 1000 % clipSeconds;
+    time = startTime + elapsed * simulationUnitsPerSecond;
+    draw(time);
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  // Redraw the current frame when the displayed canvas size changes.
+  new ResizeObserver(resize).observe(canvas);
+  if (!reducedMotion.matches) requestAnimationFrame(animate);
+</script>
+</body>
+</html>
