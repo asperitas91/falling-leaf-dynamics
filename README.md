@@ -7,15 +7,19 @@ An AMATH 732 course project on how oak leaves flutter, turn, and drift during a 
 ```text
 falling-leaf-dynamics/
 ├── README.md
-├── report/
-│   └── falling_leaf_report.pdf
-├── project-log/
-│   └── hours_and_contributions.pdf
-├── notebooks/
-│   ├── leaf_tracker.ipynb
-│   └── falling_leaf_attractor.ipynb
+├── reports/
+│   ├── report.pdf
+│   └── work_breakdown.pdf
+├── code/
+│   ├── leaf_tracker_final.ipynb
+│   ├── leafsys.ipynb
+    └── leafsys.py
 └── presentation/
-    └── falling_leaf_presentation.pdf
+│   ├── AMATH 732 Group Project - Falling Leaf Dynamics.key
+│   ├── AMATH 732 Group Project - Falling Leaf Dynamics.pdf
+|   └── slides/
+│       ├── leaf_pspace_anim_1.html
+│       └── slide-##.jpg
 ```
 
 | File | Contents |
