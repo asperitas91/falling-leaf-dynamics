@@ -1,16 +1,7 @@
 # Falling Leaf Dynamics
 
 
-
-
-
-https://github.com/user-attachments/assets/6678654a-8261-42a1-af5b-b024c7881311
-
-
-
-
-
-
+<img width="186" height="104" alt="leaf_attractor (1)" src="https://github.com/user-attachments/assets/03740196-0f1e-4b92-980d-2a585555a057" />
 
 
 
