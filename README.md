@@ -36,6 +36,10 @@ falling-leaf-dynamics/
 
 ## Running the notebooks
 
-Open the notebooks in Jupyter. For the tracking notebook, set `VIDEO_DIR` to the folder containing your drop videos, then run the cells in order. The tracking workflow uses OpenCV, NumPy, pandas, SciPy, and Matplotlib.
+Open `code/leaf_tracker_final.ipynb` in Jupyter, set `VIDEO_DIR` to the folder containing your drop videos, and run the cells in order. The tracking workflow uses OpenCV, NumPy, pandas, SciPy, and Matplotlib.
 
-The attractor notebook generates its own trajectories and can run without experimental footage. Install FFmpeg and make it available on your system path to render the MP4 in the final cell.
+Open `code/leafsys.ipynb` in Jupyter to run the falling-leaf simulations.
+
+## Viewing and editing the animation
+
+Download [leaf_pspace_anim_1.html](presentation/slides/leaf_pspace_anim_1.html) and open it in a web browser to play the velocity phase portrait animation. To make your own version, open the HTML file in a text editor and adjust the settings in its JavaScript section. You can change the model parameters, initial conditions, playback speed, or trail length. Save the file and refresh the browser to see your changes.
