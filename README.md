@@ -1,5 +1,19 @@
 # Falling Leaf Dynamics
 
+
+
+
+
+https://github.com/user-attachments/assets/6678654a-8261-42a1-af5b-b024c7881311
+
+
+
+
+
+
+
+
+
 An AMATH 732 course project on how oak leaves flutter, turn, and drift during a fall. We recorded slow-motion drop experiments and compared the observed motion with the two-dimensional Pesavento–Wang model for a freely falling plate. This project was done in collaboration with Jaden Saïd.
 
 ## Repository structure
